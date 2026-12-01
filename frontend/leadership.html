@@ -73,6 +73,19 @@
   <link rel="stylesheet" href="css/styles.css">
 
   <style>
+    /* Ensure zero horizontal overflow across all mobile viewports */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot,
+      .cursor-outline {
+        display: none !important;
+      }
+    }
+
     /* Dedicated Leadership Styling */
     .leadership-hero {
       padding: 150px 28px 70px;
@@ -88,8 +101,8 @@
       top: -140px;
       left: 50%;
       transform: translateX(-50%);
-      width: 760px;
-      height: 760px;
+      width: min(760px, 120vw);
+      height: min(760px, 120vw);
       background: radial-gradient(circle, rgba(0, 168, 232, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
       border-radius: 50%;
       pointer-events: none;
@@ -104,15 +117,22 @@
     }
 
     .leadership-hero h1 {
-      font-size: clamp(34px, 5vw, 54px);
+      font-size: clamp(28px, 5vw, 54px);
       font-weight: 800;
       line-height: 1.15;
       margin-bottom: 20px;
       color: var(--text-main);
     }
 
+    .leadership-hero h1 span.highlight {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
     .leadership-hero p.subtitle {
-      font-size: clamp(16px, 2vw, 19px);
+      font-size: clamp(15px, 2vw, 19px);
       color: var(--text-muted);
       max-width: 780px;
       margin: 0 auto 36px;
@@ -123,7 +143,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       margin-top: 24px;
     }
 
@@ -131,14 +151,16 @@
       background: #FFFFFF;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-full);
-      padding: 10px 22px;
+      padding: 10px 20px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       box-shadow: var(--shadow-sm);
       font-size: 14px;
       font-weight: 600;
       color: var(--text-main);
+      max-width: 100%;
       transition: all 0.3s ease;
     }
 
@@ -151,6 +173,7 @@
     .stat-pill i {
       color: var(--accent-cyan);
       font-size: 16px;
+      flex-shrink: 0;
     }
 
     /* Executive Profiles Section */
@@ -162,26 +185,22 @@
 
     .exec-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 40px;
-      margin-top: 50px;
-    }
-
-    @media (max-width: 768px) {
-      .exec-grid {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 36px;
+      margin-top: 48px;
     }
 
     .exec-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 24px;
-      padding: 44px;
+      padding: 40px;
       box-shadow: var(--shadow-sm);
       position: relative;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      width: 100%;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       overflow: hidden;
     }
@@ -406,7 +425,7 @@
 
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 24px;
       margin-top: 48px;
     }
@@ -417,6 +436,7 @@
       border-radius: var(--radius);
       padding: 32px 28px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
       transition: all 0.3s ease;
     }
 
@@ -468,7 +488,7 @@
 
     .lifecycle-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 20px;
       margin-top: 50px;
     }
@@ -479,6 +499,7 @@
       border-radius: var(--radius);
       padding: 28px 24px;
       position: relative;
+      min-width: 0;
       transition: all 0.3s ease;
     }
 
@@ -544,7 +565,7 @@
 
     .leadership-cta h2 {
       color: #FFFFFF;
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(26px, 4vw, 42px);
       font-weight: 800;
       margin-bottom: 16px;
     }
@@ -561,6 +582,253 @@
       justify-content: center;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* ======================================================
+       Complete Tablet & Mobile Responsiveness
+       ====================================================== */
+    @media (max-width: 1120px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links a {
+        font-size: 14px;
+      }
+      .exec-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-container {
+        padding: 8px 20px;
+      }
+      .logo-svg-wrapper {
+        height: 58px;
+      }
+      .logo-svg-wrapper img {
+        height: 54px;
+        max-height: 58px;
+        max-width: 210px;
+      }
+      .nav-links {
+        position: fixed;
+        top: 75px;
+        right: -100%;
+        width: min(300px, 85vw);
+        height: calc(100vh - 75px);
+        background: #FFFFFF;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px 40px;
+        gap: 18px;
+        transition: right 0.35s ease;
+        border-left: 1px solid var(--border-color);
+        overflow-y: auto;
+        z-index: 1001;
+      }
+      .nav-links.mobile-active {
+        right: 0;
+      }
+      .nav-links li {
+        width: 100%;
+      }
+      .nav-links a.btn-primary {
+        width: 100%;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .leadership-hero {
+        padding: 112px 18px 48px;
+      }
+      .leadership-hero p.subtitle {
+        margin-bottom: 24px;
+      }
+      .section-title {
+        margin: 0 auto 32px;
+      }
+      .section-title h2 {
+        font-size: clamp(24px, 6vw, 32px);
+      }
+      .section-title p {
+        font-size: 15px;
+      }
+      .executive-profiles-section {
+        padding: 48px 18px;
+      }
+      .exec-grid {
+        margin-top: 28px;
+        gap: 24px;
+      }
+      .exec-card {
+        padding: 28px 22px;
+        border-radius: 20px;
+      }
+      .exec-header {
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+      .exec-avatar-large {
+        width: 80px;
+        height: 80px;
+        font-size: 28px;
+      }
+      .exec-name {
+        font-size: 23px;
+      }
+      .pillars-section {
+        padding: 52px 18px;
+      }
+      .pillars-grid {
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .lifecycle-section {
+        padding: 52px 18px;
+      }
+      .lifecycle-steps {
+        gap: 14px;
+        margin-top: 32px;
+      }
+      .leadership-cta {
+        padding: 56px 18px;
+      }
+      .leadership-cta p {
+        font-size: 15.5px;
+        margin-bottom: 28px;
+      }
+      footer {
+        padding: 36px 18px 24px;
+      }
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+      }
+      footer .logo-svg-wrapper {
+        height: 58px;
+      }
+      footer .logo-svg-wrapper img {
+        height: 54px;
+      }
+      .footer-copy {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav-container {
+        padding: 8px 14px;
+      }
+      .leadership-hero {
+        padding: 104px 14px 40px;
+      }
+      .stat-pill {
+        padding: 8px 14px;
+        font-size: 12.5px;
+        gap: 8px;
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .stats-pills-row {
+        gap: 8px;
+      }
+      .executive-profiles-section {
+        padding: 40px 14px;
+      }
+      .exec-card {
+        padding: 22px 16px;
+        border-radius: 18px;
+      }
+      .exec-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .exec-avatar-large {
+        width: 74px;
+        height: 74px;
+        font-size: 26px;
+      }
+      .exec-name {
+        font-size: 21px;
+      }
+      .exec-role {
+        justify-content: center;
+        font-size: 14px;
+      }
+      .exec-quote {
+        padding: 12px 14px;
+        font-size: 13.5px;
+        margin-bottom: 18px;
+      }
+      .exec-bio-paragraphs {
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 22px;
+        gap: 12px;
+      }
+      .skill-badges-grid {
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+      .skill-badge-item {
+        font-size: 11.5px;
+        padding: 5px 11px;
+      }
+      .exec-footer-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding-top: 18px;
+      }
+      .btn-connect-exec {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+      }
+      .pillars-section,
+      .lifecycle-section {
+        padding: 44px 14px;
+      }
+      .pillar-card {
+        padding: 24px 18px;
+      }
+      .step-box {
+        padding: 22px 18px;
+      }
+      .leadership-cta {
+        padding: 48px 16px;
+      }
+      .leadership-cta-btns {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 12px;
+      }
+      .leadership-cta-btns a {
+        justify-content: center;
+        width: 100%;
+      }
+      .floating-share {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+      }
     }
   </style>
 </head>
